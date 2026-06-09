@@ -10,8 +10,8 @@ module top(
     input rdy_clr,
     input [7:0] data_in,
     output [7:0] final_data,
-    output busy,
-    output rdy
+    output tx_busy,
+    output rx_rdy
 );
 
     wire tx_temp;
@@ -33,7 +33,7 @@ module top(
         .tx_en(tx_clk_en),
         .data_in(data_in),
         .tx(tx_temp),
-        .tx_busy(busy)
+        .tx_busy(tx_busy)
 );
 
     uart_rx receiver(
@@ -42,7 +42,7 @@ module top(
         .rx(tx_temp),
         .rx_en(rx_clk_en),
         .rdy_clr(rdy_clr),
-        .rdy(rdy),
+        .rx_rdy(rx_rdy),
         .final_data(final_data)
 );
 

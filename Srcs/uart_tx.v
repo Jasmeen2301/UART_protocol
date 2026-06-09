@@ -1,10 +1,10 @@
 module uart_tx(
     input clk, 
     input rst,
-    input wr_en,
-    input tx_en,
-    input [7:0] data_in,
-    output reg tx,
+    input wr_en,                           
+    input tx_en,                
+    input [7:0] data_in,               // 8 bit data
+    output reg tx,                     // serial output data
     output tx_busy
 );
 
@@ -20,9 +20,8 @@ module uart_tx(
         else ps <= ns;
     end
 
-    always @(posedge clk)
-    begin
-
+    always @(posedge clk) 
+    begin  
         if(rst) 
         begin
             data_reg <= 8'd0;
@@ -69,7 +68,7 @@ module uart_tx(
 
         start_state : if(tx_en) ns = data_state;
 
-        data_state : if(tx_en && index == 3'd7) ns = stop_state;
+        data_state : if(tx_en && index == 3'd7) ns = stop_state;     
 
         stop_state : if(tx_en) ns = idle_state;
 
@@ -77,7 +76,6 @@ module uart_tx(
     end
 
     assign tx_busy = (ps != idle_state);
-    
-
 
 endmodule
+

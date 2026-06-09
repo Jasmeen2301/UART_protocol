@@ -4,7 +4,7 @@ module uart_rx(
     input rx,
     input rx_en,
     input rdy_clr,
-    output reg rdy,
+    output reg rx_rdy,
     output reg [7:0] final_data
 );
 
@@ -13,7 +13,7 @@ module uart_rx(
 
     reg [7:0] temp;
     reg [2:0] index;
-    reg [3:0] sample;
+    reg [3:0] sample;                       // 16 X oversampling counter
 
     always @(posedge clk)
     begin
@@ -29,12 +29,12 @@ module uart_rx(
             index <= 3'd0;
             temp <= 8'd0;
             final_data <= 8'd0;
-            rdy <= 1'b0;
+            rx_rdy <= 1'b0;
         end
 
         else 
         begin
-            if(rdy_clr) rdy <= 1'b0;
+            if(rdy_clr) rx_rdy <= 1'b0;
 
             if(rx_en)
             begin
@@ -66,7 +66,7 @@ module uart_rx(
                     if(sample == 4'd15)
                     begin
                         final_data <= temp;
-                        rdy <= 1'b1;
+                        rx_rdy <= 1'b1;
                         sample <= 4'd0;
                     end
                     else sample <= sample + 1'b1;
